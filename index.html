@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cortex PM prep</title>
+<meta name="claude:search" content="A self-paced study module for a product manager interview on an AI agent evaluation platform. It covers 0-to-1 product management, enterprise AI agents, AI evaluation and optimization, and enterprise strategy and go-to-market, with quizzes, model interview answers, a product case and a study plan. Aluminium and black instrument look with an orange accent and an evaluation loop diagram.">
+<meta name="description" content="Interview prep for a product manager role on an enterprise AI agent evaluation platform: 0-to-1 PM, AI agents, evals, enterprise GTM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#f6f6f7,#1d1f22);--ink:light-dark(#111214,#ececee);--mute:light-dark(#555a61,#a3a8ae);--line:light-dark(#c9ccd1,#33363b);--acc:#ff4f00;--acc2:light-dark(#c23c00,#ff7a3d);--good:light-dark(#1d7a3a,#5fd08a);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--acc2)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:.92em}
+h1,h2,h3{font-weight:600;line-height:1.1;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5.4vw,52px);margin:0 0 16px}
+h2{font-size:clamp(26px,3.6vw,38px);margin:0 0 12px}
+h3{font-size:20px;margin:34px 0 8px}
+p,li{max-width:70ch}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;padding:10px 20px;max-width:1240px;margin:0 auto;white-space:nowrap}
+nav a{flex:none;text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:999px;font-size:14px;font-weight:500}
+nav a:hover,nav a:focus-visible{background:var(--panel)}
+nav a.done::after{content:" ✓";color:var(--acc)}
+@media(max-width:900px){nav{position:static}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center;padding:40px 0 48px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.lede{font-size:19px;color:var(--mute)}
+.hero svg{width:100%;height:auto;display:block}
+.meter{margin:24px 0 8px;height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s}
+.small{font-size:13.5px;color:var(--mute)}
+.band{background:var(--panel);border-block:1px solid var(--line)}
+section.mod{padding:56px 0}
+.kicker{font-size:15px;color:var(--acc2);font-weight:600;margin:0 0 6px}
+.why{font-size:18px;color:var(--mute);margin-bottom:24px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 36px}
+.cols>div h3{margin-top:18px}
+.note{border-inline-start:4px solid var(--acc);padding:10px 16px;background:var(--bg);margin:20px 0}
+.band .note{background:var(--bg)}
+section.mod:not(.band) .note{background:var(--panel)}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+th,td{text-align:start;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+.steps{display:grid;gap:6px;margin:16px 0}
+.steps div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.steps b{color:var(--acc2)}
+@media(max-width:560px){.steps div{grid-template-columns:minmax(0,1fr);gap:2px}}
+.bars{margin:14px 0}
+.bars div{display:grid;grid-template-columns:120px minmax(0,1fr) 54px;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.bars span{height:14px;background:var(--acc);border-radius:3px}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+summary:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+details>div{padding:8px 0 4px}
+.quiz{margin-top:36px;padding:24px;background:var(--bg);border-radius:10px;border:1px solid var(--line)}
+section.mod:not(.band) .quiz{background:var(--panel)}
+.q{margin:18px 0 22px}
+.q p{font-weight:600;margin:0 0 8px}
+.q button{display:block;width:100%;text-align:start;font:inherit;font-size:15.5px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:6px 0;min-height:44px;cursor:pointer}
+.q button:hover{border-color:var(--acc)}
+.q button.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,transparent)}
+.q button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.q .ex{font-size:15px;color:var(--mute);margin:6px 0 0;display:none}
+.q.answered .ex{display:block}
+.score{font-weight:600}
+.done-row{display:flex;gap:12px;align-items:center;margin-top:22px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:600;font-size:15px;padding:10px 18px;min-height:44px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.plan{display:grid;gap:0}
+.plan div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.plan b{font-size:18px}
+.fill{background:color-mix(in srgb,var(--acc) 12%,transparent);padding:0 4px;border-radius:3px}
+footer{padding:40px 0 60px;font-size:14px;color:var(--mute)}
+ul.tight li{margin:4px 0}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav aria-label="Modules"><div class="scroll">
+<a href="#start">Start</a>
+<a href="#cortex" data-m="cortex">Know Cortex</a>
+<a href="#pm" data-m="pm">0-to-1 PM</a>
+<a href="#agents" data-m="agents">AI agents</a>
+<a href="#evals" data-m="evals">Evals</a>
+<a href="#gtm" data-m="gtm">Strategy and GTM</a>
+<a href="#case" data-m="case">Product case</a>
+<a href="#interview" data-m="interview">Interview Q&amp;A</a>
+<a href="#story" data-m="story">Your story</a>
+<a href="#plan" data-m="plan">7-day plan</a>
+</div></nav>
+
+<header class="wrap" id="start">
+<div class="hero">
+<div>
+<h1>Prepare to own the product that makes enterprise agents reliable</h1>
+<p class="lede">A study module for the Product Manager, Cortex role at micro1. Four topics from the job description, each tied to what the role asks for, with quizzes, model interview answers, a full product case and a 7-day plan.</p>
+<div class="meter" aria-hidden="true"><i id="meter"></i></div>
+<p class="small" id="progress-text">0 of 9 modules marked done. Progress is saved in this browser only.</p>
+<p style="margin-top:20px"><a class="btn" href="#cortex" style="text-decoration:none;display:inline-block">Start with Cortex</a></p>
+</div>
+<svg viewBox="0 0 520 440" role="img" aria-labelledby="loopt">
+<title id="loopt">The evaluation loop: design evaluations, diagnose failures, create expert data, monitor reliability, around an agent in production</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff4f00"/></marker></defs>
+<circle cx="260" cy="220" r="150" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="28"/>
+<path d="M260 70 A150 150 0 0 1 410 220" fill="none" stroke="#ff4f00" stroke-width="4" marker-end="url(#ah)"/>
+<path d="M410 220 A150 150 0 0 1 260 370" fill="none" stroke="#ff4f00" stroke-width="4" marker-end="url(#ah)"/>
+<path d="M260 370 A150 150 0 0 1 110 220" fill="none" stroke="#ff4f00" stroke-width="4" marker-end="url(#ah)"/>
+<path d="M110 220 A150 150 0 0 1 260 70" fill="none" stroke="#ff4f00" stroke-width="4" marker-end="url(#ah)"/>
+<g font-family="Geist,system-ui,sans-serif" fill="currentColor">
+<circle cx="260" cy="220" r="74" fill="#ff4f00"/>
+<text x="260" y="212" text-anchor="middle" font-size="17" font-weight="600" fill="#fff">Agent in</text>
+<text x="260" y="234" text-anchor="middle" font-size="17" font-weight="600" fill="#fff">production</text>
+<circle cx="260" cy="70" r="9" fill="currentColor"/><text x="260" y="40" text-anchor="middle" font-size="16" font-weight="600">1 Design evaluations</text><text x="260" y="58" text-anchor="middle" font-size="12.5" opacity=".7">success criteria, rubrics, golden sets</text>
+<circle cx="410" cy="220" r="9" fill="currentColor"/><text x="426" y="200" font-size="16" font-weight="600">2 Diagnose</text><text x="426" y="218" font-size="12.5" opacity=".7">where, why and</text><text x="426" y="233" font-size="12.5" opacity=".7">how agents fail</text>
+<circle cx="260" cy="370" r="9" fill="currentColor"/><text x="260" y="400" text-anchor="middle" font-size="16" font-weight="600">3 Expert training data</text><text x="260" y="418" text-anchor="middle" font-size="12.5" opacity=".7">targeted at top failure modes</text>
+<circle cx="110" cy="220" r="9" fill="currentColor"/><text x="94" y="200" text-anchor="end" font-size="16" font-weight="600">4 Monitor</text><text x="94" y="218" text-anchor="end" font-size="12.5" opacity=".7">re-evaluate as models,</text><text x="94" y="233" text-anchor="end" font-size="12.5" opacity=".7">prompts and rules change</text>
+</g>
+</svg>
+</div>
+</header>
+
+<!-- ============ CORTEX ============ -->
+<section class="mod band" id="cortex" data-mod="cortex"><div class="wrap">
+<p class="kicker">Before anything else</p>
+<h2>Know what Cortex is from public sources, and nothing more</h2>
+<p class="why">Interviewers notice when a candidate has read the product page and when they are guessing. Use only what micro1 says publicly, then show how you would think about the rest.</p>
+<div class="cols">
+<div>
+<h3>What micro1 says Cortex does</h3>
+<ul class="tight">
+<li>Uses expert human data to evaluate, train and continuously monitor AI agents so they hold up in real enterprise workflows.</li>
+<li>Works in four steps: evaluation design, failure diagnosis, expert training data, and reliability monitoring. The loop at the top of this page is that process.</li>
+<li>Defines success criteria, rubrics and scoring for a task, has domain experts review outputs to find where and why agents fail, and re-evaluates as models, prompts, workflows and rules change.</li>
+<li>Explicitly addresses the limits of LLM-as-judge for judgment-heavy, context-heavy tasks.</li>
+</ul>
+</div>
+<div>
+<h3>The public proof point: Box</h3>
+<p>micro1's Box case study describes expert-designed evaluation data for role-specific agents in legal, finance, HR and clinical work: prompts, source documents and structured scoring rubrics modeled on real multi-document workflows, reusable across models. The page reports qualitative outcomes and no numbers, so don't quote metrics for it.</p>
+<h3>The thesis micro1 argues in public</h3>
+<p>A July 2026 micro1 blog post argues that enterprise agents stall at an "80% accuracy ceiling", that base models are commoditizing, and that expert-graded evaluation data is the real moat. It favors continuous calibration loops over one-off fine-tunes, and evaluation running inside the customer's own environment.</p>
+</div>
+</div>
+<div class="note"><b>The JD in one line:</b> own the roadmap and backlog for Cortex, turn enterprise agent workflows and eval needs into specs, work with Engineering, Research, Sales and GTM, and define success metrics. The JD asks for 0-to-1 enterprise AI, agents and eval systems, and technical depth in agent architecture, LLM workflows and eval methods.</div>
+<h3>Questions to ask them (pick three)</h3>
+<ul class="tight">
+<li>How much of a Cortex engagement is platform today and how much is expert services, and where do you want that ratio in a year?</li>
+<li>Which customer segment pulls hardest: AI-native companies, large enterprises deploying internal agents, or model labs?</li>
+<li>What does a customer see after the first 30 days, and what makes them expand?</li>
+<li>Where does LLM-as-judge work well enough today, and where do you insist on expert review?</li>
+<li>How do Research and Product split ownership of eval methodology?</li>
+</ul>
+<p class="small">Sources, read Dec 25, 2026: <a href="https://www.micro1.ai/cortex/enterprises">Cortex for Enterprises</a>, <a href="https://www.micro1.ai/case-study/box">Box case study</a>, <a href="https://www.micro1.ai/blog/why-the-ai-evaluation-layer-is-your-real-ip">Why the AI evaluation layer is your real IP</a>. Anything else about Cortex's internals is unknown from outside.</p>
+<div class="done-row"><button class="btn ghost" data-done="cortex">Mark module done</button></div>
+</div></section>
+
+<!-- ============ PM 0-to-1 ============ -->
+<section class="mod" id="pm" data-mod="pm"><div class="wrap">
+<p class="kicker">Topic 1 · Product management 0-to-1</p>
+<h2>0-to-1 means finding a repeatable problem before building a platform</h2>
+<p class="why">The JD says "full build-out" and "hands-on". They want someone who can take messy customer work, find the repeated pattern and turn it into product, without waiting for perfect data.</p>
+
+<h3>How 0-to-1 differs from 1-to-n</h3>
+<table class="stack"><thead><tr><th>Question</th><th>0-to-1</th><th>1-to-n</th></tr></thead><tbody>
+<tr><td>Main risk</td><td>Building something nobody needs</td><td>Scaling, cost, competition</td></tr>
+<tr><td>Evidence</td><td>Interviews, design partners, manual pilots</td><td>Usage data, A/B tests, funnels</td></tr>
+<tr><td>Metric that matters</td><td>Design-partner retention, time to first value, willingness to pay</td><td>Growth, retention, margin</td></tr>
+<tr><td>Spec style</td><td>Short, hypothesis-led, changes weekly</td><td>Detailed, cross-team, versioned</td></tr>
+<tr><td>PM time</td><td>With customers and engineers</td><td>With teams, data and process</td></tr>
+</tbody></table>
+
+<h3>The four risks to kill early (Marty Cagan)</h3>
+<div class="steps">
+<div><b>Value</b><span>Will enterprises pay for this? Test with a paid pilot or signed success criteria, not compliments.</span></div>
+<div><b>Usability</b><span>Can an ML engineer or domain expert use it without your team in the room?</span></div>
+<div><b>Feasibility</b><span>Can Engineering and Research build it, at acceptable cost and expert throughput?</span></div>
+<div><b>Viability</b><span>Does it work for the business: margins, legal, data handling, sales cycle?</span></div>
+</div>
+
+<h3>Discovery that works with enterprise buyers</h3>
+<ul>
+<li><b>Design partners.</b> Three to five companies with the problem, a named champion and a willingness to meet weekly. Agree on what success looks like in writing.</li>
+<li><b>Jobs to be done.</b> Ask what they were trying to do the last time an agent failed in production, what they did about it, and what it cost. Past behavior beats opinions about the future.</li>
+<li><b>Concierge or services first.</b> Deliver the outcome by hand (experts write rubrics, grade traces, write fixes) before building software. Every manual step you repeat three times is a feature candidate. This is very likely how a human-data company like micro1 grows a platform.</li>
+<li><b>Riskiest assumption test.</b> Write the assumption ("customers will share production traces"), pick the cheapest test, set the pass bar before you run it.</li>
+</ul>
+
+<h3>Writing a spec for an AI feature</h3>
+<p>An AI spec has everything a normal PRD has, plus how you'll know the model behavior is good enough. Use this outline:</p>
+<ol class="tight">
+<li><b>Problem and customer:</b> who, which workflow, evidence it hurts.</li>
+<li><b>Job and workflow:</b> the steps today, where the agent or eval fits.</li>
+<li><b>Requirements:</b> must, should, won't. Non-goals stop scope creep.</li>
+<li><b>Quality bar as an eval:</b> the golden set, rubric and pass threshold that define "done" (for example, 90% rubric pass on 200 cases, no critical policy failures).</li>
+<li><b>Success metrics:</b> one outcome metric, two or three input metrics, guardrails like cost and latency.</li>
+<li><b>Risks:</b> data access, privacy, judge reliability, expert capacity.</li>
+<li><b>Rollout:</b> design partner, pilot, general release, with exit criteria for each.</li>
+</ol>
+
+<h3>Roadmap and prioritization</h3>
+<p>The JD asks you to balance "enterprise customer needs, research requirements, and commercial priorities". Say how you do that out loud:</p>
+<ul>
+<li><b>Now / Next / Later</b> roadmaps show direction without false dates. Tie every item to an outcome, not an output.</li>
+<li><b>RICE</b> (reach, impact, confidence, effort) for comparing similar items. <b>Opportunity solution trees</b> (Teresa Torres) to link an outcome to customer opportunities and solutions.</li>
+<li><b>One-off vs pattern:</b> a request from one big customer goes on the roadmap only if three or more customers share the underlying need, or the deal is strategic and you've priced the cost.</li>
+<li><b>Research asks</b> get a time box and a decision date, so exploration doesn't block delivery.</li>
+<li><b>Say no in writing</b> with the reason and what would change your mind.</li>
+</ul>
+
+<h3>Metrics for a 0-to-1 platform</h3>
+<div class="bars" aria-label="Which metrics matter at which stage">
+<div>Design partners<span style="width:30%"></span>early</div>
+<div>Time to value<span style="width:55%"></span>early</div>
+<div>Weekly active use<span style="width:70%"></span>mid</div>
+<div>Expansion, NRR<span style="width:90%"></span>later</div>
+</div>
+<p class="small">Bars show roughly when each metric becomes the one to watch, from first pilots to scale.</p>
+
+<div class="note"><b>Common trap:</b> treating every enterprise request as roadmap. Your job is to find the shared problem under ten different asks and build that once.</div>
+
+<div class="quiz" data-quiz="pm"></div>
+<div class="done-row"><button class="btn ghost" data-done="pm">Mark module done</button></div>
+</div></section>
+
+<!-- ============ AGENTS ============ -->
+<section class="mod band" id="agents" data-mod="agents"><div class="wrap">
+<p class="kicker">Topic 2 · Enterprise AI agents</p>
+<h2>An agent is a model in a loop with tools, and every step is a place it can fail</h2>
+<p class="why">The JD wants "strong technical understanding of agent architectures, LLM workflows". You need to sketch an agent on a whiteboard and name where it breaks.</p>
+
+<h3>The anatomy of an agent</h3>
+<div class="steps">
+<div><b>Model</b><span>The LLM that reasons and picks the next action. Swappable, which is why evals must survive model changes.</span></div>
+<div><b>Instructions</b><span>System prompt: role, policies, output format, when to stop or escalate.</span></div>
+<div><b>Tools</b><span>Functions it can call (search a CRM, issue a refund, query SQL). Defined with names, descriptions and argument schemas.</span></div>
+<div><b>Context and memory</b><span>Short-term: the conversation and tool results in the context window. Long-term: a store it can read and write across sessions.</span></div>
+<div><b>Retrieval (RAG)</b><span>Finds relevant documents and puts them in context so answers are grounded in company data.</span></div>
+<div><b>Loop and planning</b><span>Think, act, observe, repeat (the ReAct pattern) until done, stuck or out of budget.</span></div>
+<div><b>Guardrails</b><span>Input and output checks, permission scopes, human approval before risky actions.</span></div>
+</div>
+
+<h3>Workflows vs agents</h3>
+<p>Anthropic's guide "Building effective agents" draws a useful line: in a <b>workflow</b> the code fixes the path and the model fills in steps; in an <b>agent</b> the model decides the path. Enterprises often want workflows for control and predictability, and agents where the task is open-ended. Common patterns:</p>
+<table class="stack"><thead><tr><th>Pattern</th><th>What it does</th><th>Eval focus</th></tr></thead><tbody>
+<tr><td>Prompt chaining</td><td>Fixed sequence of LLM steps</td><td>Each step's output, plus the end result</td></tr>
+<tr><td>Routing</td><td>Classifies input, sends it to a specialist path</td><td>Routing accuracy, confusion between classes</td></tr>
+<tr><td>Parallelization</td><td>Runs subtasks or votes at once</td><td>Aggregation quality, cost</td></tr>
+<tr><td>Orchestrator-workers</td><td>A lead model splits work for sub-agents</td><td>Task decomposition, handoffs, duplicated work</td></tr>
+<tr><td>Evaluator-optimizer</td><td>One model drafts, another critiques, repeat</td><td>Whether critique improves results, loop count</td></tr>
+</tbody></table>
+
+<h3>MCP and tool connectivity</h3>
+<p>The Model Context Protocol (MCP) is an open standard that Anthropic introduced in November 2024 for connecting models to tools and data through a common interface; other major AI providers adopted it during 2025. For a PM it matters because it lowers the cost of plugging agents into enterprise systems, and so raises the importance of testing how well agents choose and use tools.</p>
+
+<h3>Multi-agent systems</h3>
+<p>A lead agent hands parts of a task to sub-agents with their own context. Gains: parallel work, cleaner context per subtask. Costs: more tokens, harder debugging, errors that pass between agents. Evaluate the handoff itself: did the sub-agent get what it needed, and did the lead use the result correctly?</p>
+
+<h3>Why agents fail in enterprises</h3>
+<div class="cols">
+<div><ul class="tight">
+<li>Picks the wrong tool or passes bad arguments</li>
+<li>Hallucinates a fact, a policy or a tool result</li>
+<li>Loops, or stops before the task is complete</li>
+<li>Loses details when context is long</li>
+<li>Follows instructions hidden in a document (prompt injection)</li>
+</ul></div>
+<div><ul class="tight">
+<li>Breaks a business rule a domain expert would know</li>
+<li>Misses edge cases from real data (scanned PDFs, mixed languages)</li>
+<li>Regresses silently when the model or prompt changes</li>
+<li>Too slow or too expensive per task</li>
+<li>Acts outside the user's permissions</li>
+</ul></div>
+</div>
+<div class="note"><b>Errors compound.</b> If each step succeeds 95% of the time, a 10-step task succeeds about 60% of the time (0.95<sup>10</sup> ≈ 0.60). This is the strongest one-line argument for step-level and trajectory evals, not only final-answer checks.</div>
+
+<h3>What enterprises need beyond accuracy</h3>
+<p>Security reviews, SSO, role-based access, audit logs, data residency, PII handling, deployment in their own cloud, integration with systems of record, predictable cost, and someone accountable when the agent is wrong. A Cortex PM should expect these to show up in every deal.</p>
+
+<h3>Worked example to practice sketching</h3>
+<p>A collections agent at a lender (illustrative, not from your past work): it reads a borrower's account, checks payment history, drafts a reminder in the right language, offers a payment plan within policy, and escalates disputes to a human. Tools: account lookup, payment history, policy engine, messaging. Failure points: offering a plan outside policy, wrong tone for a hardship case, missing a dispute signal, sending to the wrong contact. Each failure point becomes an eval criterion.</p>
+
+<div class="quiz" data-quiz="agents"></div>
+<div class="done-row"><button class="btn ghost" data-done="agents">Mark module done</button></div>
+</div></section>
+
+<!-- ============ EVALS ============ -->
+<section class="mod" id="evals" data-mod="evals"><div class="wrap">
+<p class="kicker">Topic 3 · AI evaluation and optimization</p>
+<h2>Evals are the spec, the test suite and the improvement plan for an agent</h2>
+<p class="why">This is the heart of Cortex. Expect most technical questions here. Know the vocabulary, the trade-offs, and how evals turn into better agents.</p>
+
+<h3>Why agents need evals</h3>
+<p>Model outputs vary between runs, models change under you, and small prompt edits cause regressions you can't see by trying a few examples. Evals give you a repeatable measurement, so you can ship changes with evidence. Teams that do this well practice <b>eval-driven development</b>: write the eval before changing the agent.</p>
+
+<h3>The kinds of eval</h3>
+<table class="stack"><thead><tr><th>Axis</th><th>Options</th><th>When to use</th></tr></thead><tbody>
+<tr><td>When</td><td>Offline (before release, on a fixed set) vs online (on live traffic)</td><td>Offline to gate releases; online to catch drift and new cases</td></tr>
+<tr><td>Scope</td><td>Component (one step or tool call) vs end-to-end (whole task)</td><td>Component to debug; end-to-end to judge value</td></tr>
+<tr><td>What</td><td>Outcome (final result) vs trajectory (the path and tool calls)</td><td>Trajectory when how matters: policy, cost, safety</td></tr>
+<tr><td>Purpose</td><td>Capability (can it do new things) vs regression (did we break anything)</td><td>Both, run on every change</td></tr>
+<tr><td>Data</td><td>Public benchmark vs custom enterprise set</td><td>Benchmarks to compare models; custom sets to decide deployment</td></tr>
+</tbody></table>
+
+<h3>Three kinds of grader</h3>
+<div class="cols">
+<div><h3>Code-based</h3><p>Exact match, regex, JSON schema checks, unit tests, checking the final state of a database or sandbox. Cheap, fast, objective. Only works when "right" is well defined.</p></div>
+<div><h3>LLM-as-judge</h3><p>A model scores outputs against a rubric, a reference answer, or in pairs (A vs B). Scales well for language quality. Known biases: favors the first position, longer answers and its own outputs. Calibrate it against human labels before trusting it.</p></div>
+<div><h3>Human expert</h3><p>Domain experts grade with a rubric. Slowest and costliest, but the only reliable judge for judgment calls in law, finance or medicine. Used to build golden sets and to check the LLM judge.</p></div>
+</div>
+<div class="note"><b>The practical stack:</b> code checks wherever possible, an LLM judge for scale, experts for the golden set, for calibration and for the hardest cases. Measure judge-to-expert agreement (for example with Cohen's kappa) and re-check it when the judge model changes. This is exactly where micro1 positions Cortex.</div>
+
+<h3>Designing a good rubric</h3>
+<ul>
+<li>Break quality into separate criteria (correct, complete, follows policy, right tone, cites source) instead of one 1-to-10 score.</li>
+<li>Prefer binary or 3-point scales with clear anchors and an example for each level. Graders agree more.</li>
+<li>Mark some criteria as critical: one failure fails the whole case.</li>
+<li>Pilot the rubric with two or three experts on 20 cases, measure agreement, fix ambiguous wording, repeat.</li>
+</ul>
+
+<h3>Golden datasets</h3>
+<ul>
+<li><b>Sources:</b> real production traces (best), expert-written cases from real workflows, synthetic cases to fill gaps.</li>
+<li><b>Coverage:</b> common cases, edge cases, adversarial cases (prompt injection, policy traps), and cases from past failures.</li>
+<li><b>Hygiene:</b> version the set, keep a hidden holdout so teams don't overfit, refresh as the business changes, and watch for leakage into training data.</li>
+<li><b>Size:</b> start with 50 to 100 good cases, grow toward hundreds per workflow. Quality beats volume early.</li>
+</ul>
+
+<h3>Agent-specific metrics</h3>
+<table class="stack"><thead><tr><th>Metric</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Task success rate</td><td>Share of tasks fully completed to the rubric</td></tr>
+<tr><td>pass@k vs pass^k</td><td>pass@k: succeeds at least once in k tries. pass^k (from the τ-bench paper): succeeds in all k tries. Enterprises care about pass^k, because reliability means every time.</td></tr>
+<tr><td>Tool-call accuracy</td><td>Right tool, right arguments, right order</td></tr>
+<tr><td>Trajectory efficiency</td><td>Steps, tokens and time compared with a good reference path</td></tr>
+<tr><td>Groundedness</td><td>Claims supported by the retrieved sources</td></tr>
+<tr><td>Policy compliance</td><td>No forbidden actions, correct escalation</td></tr>
+<tr><td>Cost and latency</td><td>Cost per task, p50 and p95 latency</td></tr>
+<tr><td>Human intervention rate</td><td>How often a person had to step in, in production</td></tr>
+</tbody></table>
+
+<h3>Public benchmarks, and why they aren't enough</h3>
+<p>Know the names: SWE-bench Verified (real GitHub issues, 500 human-checked tasks), τ-bench (customer-service agents with simulated users and policies), GAIA (general assistant tasks), WebArena and OSWorld (web and computer use). They are useful for comparing models. They don't measure a specific company's workflows, rules and data, they saturate, and they can leak into training data. That gap is the market for custom enterprise evals.</p>
+
+<h3>Human data and human-in-the-loop</h3>
+<ul>
+<li><b>Types of human data:</b> evaluation labels, rubric scores, pairwise preferences, expert demonstrations (for supervised fine-tuning), corrections of agent traces, and red-team attacks.</li>
+<li><b>Quality control:</b> qualify experts with tests, seed hidden gold questions, use overlap to measure agreement, audit a sample, and give experts feedback.</li>
+<li><b>Operations:</b> throughput, turnaround time, cost per labeled item, expert availability by domain and language. A PM on Cortex will trade these off constantly.</li>
+<li><b>In production:</b> route low-confidence or high-risk cases to a human, then feed those reviews back as new eval and training data.</li>
+</ul>
+
+<h3>Observability</h3>
+<p>Log every run as a trace: prompts, model calls, tool calls and results, with timing and cost. Sample production traces for online evals, track metrics over time, alert on drops, and collect user feedback (thumbs, edits, escalations). Tools in this space include LangSmith, Langfuse, Arize Phoenix, Braintrust and Weights &amp; Biases Weave. Observability tells you <i>what</i> happened; expert evaluation tells you <i>whether it was right</i>.</p>
+
+<h3>The optimization loop</h3>
+<div class="steps">
+<div><b>Look at data</b><span>Read 50 to 100 failing traces yourself. Write a note on each.</span></div>
+<div><b>Build a failure taxonomy</b><span>Group notes into failure modes (wrong tool, missed policy, bad retrieval). Count them.</span></div>
+<div><b>Prioritize</b><span>Frequency times business impact. Fix the top two or three.</span></div>
+<div><b>Pick the cheapest fix</b><span>Prompt or tool description, then retrieval, then guardrail, then model swap, then fine-tuning with expert data.</span></div>
+<div><b>Re-run evals</b><span>Confirm the fix and check for regressions elsewhere.</span></div>
+<div><b>Gate and monitor</b><span>Add the cases to the regression set, block releases that drop, keep watching production.</span></div>
+</div>
+
+<h3>Statistics you should be able to say out loud</h3>
+<p>With 100 cases and an 80% pass rate, the 95% confidence interval is roughly ±8 points. With 400 cases it is about ±4. So a jump from 80% to 83% on 100 cases may be noise. Run multiple trials for non-deterministic agents and report variance, not just the mean.</p>
+<div class="bars" aria-label="Confidence interval width by sample size at 80 percent pass rate">
+<div>50 cases<span style="width:100%"></span>±11</div>
+<div>100 cases<span style="width:71%"></span>±8</div>
+<div>400 cases<span style="width:36%"></span>±4</div>
+<div>1,000 cases<span style="width:22%"></span>±2.5</div>
+</div>
+
+<div class="quiz" data-quiz="evals"></div>
+<div class="done-row"><button class="btn ghost" data-done="evals">Mark module done</button></div>
+</div></section>
+
+<!-- ============ GTM ============ -->
+<section class="mod band" id="gtm" data-mod="gtm"><div class="wrap">
+<p class="kicker">Topic 4 · Enterprise product strategy and GTM</p>
+<h2>Enterprise GTM is a sale to a committee, won by a pilot with agreed success criteria</h2>
+<p class="why">The JD asks you to partner with Sales and GTM on positioning, adoption and commercialization. Show you understand who buys, why, and how a pilot becomes a contract.</p>
+
+<h3>Who is in the room</h3>
+<table class="stack"><thead><tr><th>Role</th><th>Typical title</th><th>What they care about</th></tr></thead><tbody>
+<tr><td>Economic buyer</td><td>CTO, VP of AI, Head of a business line</td><td>Getting agents into production, risk, ROI</td></tr>
+<tr><td>Champion</td><td>AI engineering or applied ML lead</td><td>Less time debugging, proof to show leadership</td></tr>
+<tr><td>Users</td><td>ML engineers, applied scientists, domain experts</td><td>Easy setup, clear failure reports, fast turnaround</td></tr>
+<tr><td>Blockers</td><td>Security, legal, procurement</td><td>Data handling, compliance, contract terms</td></tr>
+</tbody></table>
+
+<h3>Positioning (April Dunford's method)</h3>
+<div class="steps">
+<div><b>Alternatives</b><span>Build evals in-house, use an observability tool alone, hire a general labeling vendor, or ship and hope.</span></div>
+<div><b>Unique attributes</b><span>Vetted domain experts on demand, rubric and eval design know-how, a platform that runs the loop continuously.</span></div>
+<div><b>Value</b><span>Agents reach production faster and stay reliable, with evidence leadership and regulators can trust.</span></div>
+<div><b>Best-fit customers</b><span>Companies with agents in judgment-heavy, regulated or high-stakes workflows.</span></div>
+<div><b>Category</b><span>The evaluation and improvement layer for enterprise AI, distinct from tracing tools and from raw labeling.</span></div>
+</div>
+<p class="small">This is a practice positioning built from micro1's public pages, not micro1's internal positioning.</p>
+
+<h3>The sales motion</h3>
+<ol class="tight">
+<li><b>Discovery:</b> which agents, which workflows, what's blocking production.</li>
+<li><b>Scoped pilot:</b> one agent, one workflow, 4 to 8 weeks, success criteria signed up front (for example, failure taxonomy delivered, golden set of 200 cases, 15-point gain on the critical criteria).</li>
+<li><b>Proof readout:</b> before and after metrics, top failure modes, what it took.</li>
+<li><b>Land:</b> annual contract for that workflow.</li>
+<li><b>Expand:</b> more agents, more workflows, continuous monitoring, more business units.</li>
+</ol>
+
+<h3>Pricing options and their trade-offs</h3>
+<table class="stack"><thead><tr><th>Model</th><th>Good for</th><th>Watch out for</th></tr></thead><tbody>
+<tr><td>Expert hours or per labeled item</td><td>Simple to start, matches services cost</td><td>Low margin, caps growth, buyer sees cost not value</td></tr>
+<tr><td>Platform subscription plus usage</td><td>Predictable revenue, software margins</td><td>Needs real self-serve product value</td></tr>
+<tr><td>Per agent or per workflow covered</td><td>Ties price to what the customer values</td><td>Defining a "workflow" in contracts</td></tr>
+<tr><td>Outcome-based</td><td>Strong story for buyers</td><td>Hard to measure and attribute</td></tr>
+</tbody></table>
+<p>A good answer: start with pilots priced to cover expert cost, move to platform plus usage as more of the loop is automated, and track gross margin as the measure of productization.</p>
+
+<h3>Adoption and commercial metrics</h3>
+<ul class="tight">
+<li>Time from contract to first eval report</li>
+<li>Agents and workflows covered per customer</li>
+<li>Eval runs per week, and share triggered automatically on changes</li>
+<li>Failure modes found and closed; improvement on critical criteria</li>
+<li>Pilot-to-paid conversion, expansion revenue, net revenue retention</li>
+<li>Gross margin (the services-to-software signal)</li>
+</ul>
+
+<h3>Working with Sales, Engineering and Research</h3>
+<ul>
+<li><b>Sales:</b> give them a pilot playbook, a demo story built on a real failure, battlecards against each alternative, and a fast path for feature requests with clear yes, no or later answers.</li>
+<li><b>Engineering:</b> clear problem statements and acceptance evals, a stable priority order, and trade-off calls made quickly.</li>
+<li><b>Research:</b> turn new methods (better judges, new metrics) into product bets with time boxes and success criteria.</li>
+<li><b>Enterprise requirements to expect:</b> SOC 2 reports, data processing agreements, deployment in the customer's cloud, SSO, audit logs, data retention controls.</li>
+</ul>
+
+<h3>Where a moat can come from</h3>
+<p>An expert network that's hard to copy, eval datasets and failure taxonomies per industry that improve with every customer, integration into the customer's release process (hard to rip out), and trust earned in regulated industries.</p>
+<p class="small">Market context to know by name: human-data and evaluation vendors (Scale AI, Surge AI, Mercor, Turing, Snorkel AI) and observability or eval tooling (LangSmith, Braintrust, Arize, Galileo, Patronus AI). Check their latest news the day before the interview.</p>
+
+<div class="quiz" data-quiz="gtm"></div>
+<div class="done-row"><button class="btn ghost" data-done="gtm">Mark module done</button></div>
+</div></section>
+
+<!-- ============ CASE ============ -->
+<section class="mod" id="case" data-mod="case"><div class="wrap">
+<p class="kicker">Practice case</p>
+<h2>Design a release-gate feature that stops Cortex customers from shipping agent regressions</h2>
+<p class="why">A likely product-sense prompt: "Customers keep breaking their agents when they change models or prompts. What would you build?" Practice it aloud in 25 minutes, then compare with this walk-through.</p>
+
+<div class="steps">
+<div><b>Clarify</b><span>Which customers? Assume enterprises with one or more agents in production and an existing Cortex golden set. What changes break things? Model upgrades, prompt edits, tool changes, policy updates. Goal: fewer production regressions without slowing releases.</span></div>
+<div><b>Users</b><span>AI engineer who ships changes (wants fast, clear pass or fail). Engineering manager (wants confidence and an audit trail). Domain expert (wants their rules respected). Compliance (wants evidence).</span></div>
+<div><b>Pain points</b><span>Evals run by hand and rarely; nobody knows which cases matter most; LLM-judge scores are noisy, so teams ignore them; regressions found by customers, not tests.</span></div>
+<div><b>Options</b><span>A: a CI integration that runs the golden set on every change and posts a pass or fail report. B: canary releases with online evals on 5% of traffic. C: an expert review queue for borderline cases. D: automatic test-case generation from production failures.</span></div>
+<div><b>Choose the MVP</b><span>Start with A plus a thin slice of C: run the regression set in CI, block on critical-criteria failures, send borderline or judge-uncertain cases to experts within 24 hours. It uses assets Cortex already has (golden sets, rubrics, experts) and attacks the main pain.</span></div>
+<div><b>Requirements</b><span>Run on a change event; compare to the last approved baseline; report per criterion with confidence intervals; flag statistically significant drops; show the failing traces; let a named owner override with a reason (logged).</span></div>
+<div><b>Metrics</b><span>Outcome: production regressions per release, measured by incidents or human intervention rate. Inputs: share of releases gated, time to result, false block rate. Guardrails: release lead time, expert cost per release.</span></div>
+<div><b>Risks</b><span>Noisy judges cause false blocks, so use multiple trials and calibrated thresholds. Golden sets go stale, so add production failures each week. Slow gates get bypassed, so keep a fast subset under 15 minutes and run the full set nightly.</span></div>
+<div><b>Roadmap</b><span>Now: CI gate and expert queue with two design partners. Next: canary online evals and auto-generated cases from failures. Later: model-swap advisor that predicts which new model fits each workflow on quality, cost and latency.</span></div>
+</div>
+<div class="note"><b>What interviewers look for:</b> you picked a user, made a call with a reason, defined success before solutions, named the trade-off (speed vs safety), and used what the company already has.</div>
+
+<h3>More prompts to practice</h3>
+<ul class="tight">
+<li>An enterprise wants Cortex to evaluate a voice agent. What changes?</li>
+<li>Expert review is your biggest cost. How would you cut it by half without losing quality?</li>
+<li>A large customer asks for a custom dashboard nobody else needs. What do you do?</li>
+<li>How would you know whether an LLM judge is good enough to replace experts for a criterion?</li>
+<li>Design the first-week onboarding for a new Cortex customer.</li>
+</ul>
+<div class="done-row"><button class="btn ghost" data-done="case">Mark module done</button></div>
+</div></section>
+
+<!-- ============ INTERVIEW ============ -->
+<section class="mod band" id="interview" data-mod="interview"><div class="wrap">
+<p class="kicker">Interview questions</p>
+<h2>Answer with a structure, a decision and a metric</h2>
+<p class="why">Read the question, answer aloud in under two minutes, then open the model answer. Adapt the wording; don't memorize it.</p>
+<div id="qa"></div>
+<div class="done-row"><button class="btn ghost" data-done="interview">Mark module done</button></div>
+</div></section>
+
+<!-- ============ STORY ============ -->
+<section class="mod" id="story" data-mod="story"><div class="wrap">
+<p class="kicker">Your story</p>
+<h2>Map what you really did in fintech to what Cortex needs, and name the gaps yourself</h2>
+<p class="why">You launched a collections product in India and the UAE. That is real 0-to-1 enterprise work. The role also asks for direct AI agent and eval experience. Be precise about what you did, and show how you are closing the gap.</p>
+
+<h3>Where your experience lines up</h3>
+<table class="stack"><thead><tr><th>JD asks for</th><th>Evidence to pull from your own work</th></tr></thead><tbody>
+<tr><td>0-to-1 enterprise product</td><td>Launching the collections product: how you found the first customers, what the first version did, what you cut</td></tr>
+<tr><td>Engaging enterprise customers</td><td>Lender or bank workflows you studied, requirements across two markets</td></tr>
+<tr><td>Translating complex requirements into specs</td><td>Regulatory or regional rules (India vs UAE) turned into product behavior</td></tr>
+<tr><td>Success metrics</td><td>The metrics you set for collections (recovery, contact rate, roll rates) and how they drove decisions</td></tr>
+<tr><td>Working with Sales and GTM</td><td>How you supported deals, pilots or launches in each market</td></tr>
+<tr><td>Engineering partnership</td><td>Trade-offs you made with your engineering team under deadline</td></tr>
+</tbody></table>
+<p class="small">Use only what you actually did. If a row doesn't fit your experience, skip it rather than stretching it.</p>
+
+<h3>Fill in your STAR stories</h3>
+<p>Prepare three stories. Write them out, then say them aloud in 90 seconds each.</p>
+<ol>
+<li><b>0-to-1 launch:</b> Situation <span class="fill">market and customer</span>. Task <span class="fill">what you owned</span>. Action <span class="fill">discovery, first version, hard call you made</span>. Result <span class="fill">a real number you can stand behind</span>.</li>
+<li><b>Hard prioritization:</b> a time you said no to a customer or stakeholder, why, and what happened.</li>
+<li><b>Data-driven change:</b> a time metrics or feedback changed your roadmap.</li>
+</ol>
+
+<h3>Name the gap before they do</h3>
+<p>A sample framing you can adapt honestly: "My product experience is in fintech, where I took a collections product from zero to launch in two markets. I haven't owned an agent evaluation product yet. What carries over is turning messy enterprise workflows and rules into product behavior, and defining what 'correct' means with domain experts. To get hands-on, I <span class="fill">describe the eval project you've actually done</span>."</p>
+
+<h3>Close the gap this week with a small project</h3>
+<p>Build a small eval for an agent in a domain you know. It gives you a true story to tell:</p>
+<ol class="tight">
+<li>Pick a task you understand, such as drafting a payment reminder that follows a set of collection rules.</li>
+<li>Write 30 to 50 test cases, including edge cases like hardship, disputes and wrong contact.</li>
+<li>Write a 5-criterion rubric with critical criteria marked.</li>
+<li>Run a model on the cases, grade 20 by hand, grade all with an LLM judge, and compare your labels with the judge's.</li>
+<li>Write a one-page failure taxonomy and one fix. Note the before and after.</li>
+</ol>
+<div class="done-row"><button class="btn ghost" data-done="story">Mark module done</button></div>
+</div></section>
+
+<!-- ============ PLAN ============ -->
+<section class="mod band" id="plan" data-mod="plan"><div class="wrap">
+<p class="kicker">Study plan</p>
+<h2>Seven days, about 90 minutes a day</h2>
+<div class="plan">
+<div><b>Day 1</b><span>Know Cortex, plus read micro1's three public pages yourself. Write a one-paragraph explanation of Cortex in your own words.</span></div>
+<div><b>Day 2</b><span>0-to-1 PM module and quiz. Draft your 0-to-1 STAR story.</span></div>
+<div><b>Day 3</b><span>AI agents module and quiz. Sketch the collections agent example on paper and mark the failure points.</span></div>
+<div><b>Day 4</b><span>Evals module, first half: kinds of eval, graders, rubrics, golden sets. Start the small eval project.</span></div>
+<div><b>Day 5</b><span>Evals module, second half: metrics, observability, optimization loop, statistics. Finish the eval project and write the failure taxonomy.</span></div>
+<div><b>Day 6</b><span>Strategy and GTM module and quiz. Practice the product case aloud, timed at 25 minutes.</span></div>
+<div><b>Day 7</b><span>All interview questions aloud. Finalize three STAR stories and three questions for them. Check recent news on micro1 and competitors.</span></div>
+</div>
+<div class="done-row"><button class="btn ghost" data-done="plan">Mark plan done</button><button class="btn ghost" id="reset">Reset progress</button></div>
+</div></section>
+
+<footer class="wrap">
+<p>A personal study module for the Product Manager, Cortex role. It is not affiliated with micro1. Facts about Cortex come only from micro1's public pages, read on Dec 25, 2026; everything else is general practice.</p>
+</footer>
+
+<script>
+{
+const quizzes={
+pm:[
+["A big customer asks for a feature no one else has requested. What's the best first move?",["Build it, because big customers drive revenue","Find the underlying problem and check whether other customers share it","Reject it, because one-off requests are always bad","Ask Engineering for an estimate"],1,"Look for the shared problem first. Build one-offs only when the deal is strategic and the cost is priced in."],
+["Which evidence best tests the value risk for an enterprise product?",["Positive feedback in a demo","A signed pilot with written success criteria","A survey of 100 users","Competitor feature lists"],1,"Commitment beats compliments. A paid or signed pilot shows real willingness to pay."],
+["What makes an AI feature spec different from a normal PRD?",["It has no success metrics","It defines the quality bar as an eval: golden set, rubric and threshold","It skips non-goals","It is longer"],1,"An AI spec says how you'll know model behavior is good enough, written as an eval."],
+["Why deliver the first version by hand (concierge)?",["It's cheaper forever","It reveals which repeated steps are worth productizing","Customers prefer people","Engineering is busy"],1,"Manual delivery shows the repeated pattern before you spend on software."],
+["Which metric matters most in the first months of a 0-to-1 platform?",["Net revenue retention","Market share","Time to first value for design partners","Gross margin"],2,"Early on, prove partners get value quickly. NRR and margin matter later."]],
+agents:[
+["What separates an agent from a workflow?",["Agents use bigger models","In an agent, the model decides the path; in a workflow, code fixes it","Workflows can't call tools","Agents never need guardrails"],1,"Anthropic's guide draws this line: who controls the path."],
+["Each step of a 10-step task succeeds 95% of the time. Roughly how often does the whole task succeed?",["95%","85%","60%","30%"],2,"0.95 to the 10th power is about 0.60. Errors compound."],
+["What is MCP?",["A model fine-tuning method","An open standard for connecting models to tools and data","A benchmark","A vector database"],1,"The Model Context Protocol, introduced by Anthropic in November 2024."],
+["An agent follows instructions hidden in a customer's uploaded PDF. What is this?",["Hallucination","Prompt injection","Context overflow","Routing error"],1,"Instructions planted in content the agent reads are prompt injection."],
+["Which is the best eval target for an orchestrator-workers system, beyond the final answer?",["Font of the output","The quality of task decomposition and handoffs","Number of tools defined","Model size"],1,"Handoffs are where multi-agent systems lose information."]],
+evals:[
+["An agent passes a task at least once in 5 tries 95% of the time, but all 5 tries only 60% of the time. Which number matters to an enterprise?",["pass@5, 95%","pass^5, 60%","Neither","The average"],1,"Reliability means every time. pass^k measures consistency."],
+["What should you do before trusting an LLM judge?",["Use the largest model","Measure its agreement with expert labels","Give it a 1 to 10 scale","Hide the rubric from it"],1,"Calibrate against humans, for example with Cohen's kappa."],
+["With 100 cases at 80% pass rate, a new version scores 83%. What can you say?",["It's clearly better","It may be noise: the 95% interval is about ±8 points","It's worse","Ship it"],1,"Small samples have wide intervals. Run more cases or trials."],
+["Which rubric design usually gives the highest grader agreement?",["One overall 1 to 10 score","Separate criteria with binary or 3-point anchored scales","Free-text comments only","No rubric, let experts decide"],1,"Decomposed, anchored criteria reduce ambiguity."],
+["You see many failures in production traces. What comes first?",["Fine-tune the model","Read the traces and build a failure taxonomy","Switch models","Add more tools"],1,"Error analysis first, then the cheapest fix for the top failure modes."]],
+gtm:[
+["Who is usually the champion for an eval platform deal?",["Procurement","The AI engineering or applied ML lead","The CFO","End customers"],1,"The champion feels the pain daily and sells internally."],
+["What makes an enterprise pilot convert?",["A long free trial","Success criteria agreed in writing before it starts","Many features","A low price"],1,"Agreed criteria make the readout a decision, not a debate."],
+["What signals a services business is becoming a software business?",["More headcount","Rising gross margin as more of the loop is automated","More meetings","Higher list price"],1,"Gross margin tracks how much delivery is productized."],
+["In Dunford's positioning, what comes first?",["Tagline","Competitive alternatives","Logo","Pricing"],1,"Start from what customers would do without you."],
+["Which is a real risk of outcome-based pricing?",["Too simple","Hard to measure and attribute outcomes","Buyers dislike results","No risk"],1,"Attribution disputes make outcome pricing hard to run."]]
+};
+const qa=[
+["Walk me through how you'd evaluate an enterprise agent from scratch.","Start from the workflow, not the model. 1) Sit with domain experts to define what a correct outcome is and what must never happen. 2) Turn that into a rubric with separate criteria, critical ones marked. 3) Build a golden set of 50 to 100 cases from real traces plus edge and adversarial cases. 4) Grade with code checks where possible, an LLM judge for scale, experts on a sample to calibrate the judge. 5) Report task success, pass^k for reliability, tool-call accuracy, policy compliance, cost and latency. 6) Read the failures, build a taxonomy, fix the top modes, add the cases to a regression gate, and monitor production."],
+["When would you use LLM-as-judge vs human experts?","LLM judge when criteria are clear, the domain is general and volume is high, after I've measured its agreement with experts on that criterion. Experts when the call needs domain judgment (legal, clinical, credit policy), when the cost of a wrong grade is high, for building the golden set, and to recheck the judge whenever the judge model or rubric changes. In practice it's a hybrid: the judge does most of the volume, experts handle disagreements, low-confidence cases and audits."],
+["How would you prioritize the Cortex roadmap with requests from customers, Research and Sales?","I'd anchor on one outcome for the period, for example, cut time from contract to first useful eval report in half. Every request maps to that outcome or a guardrail. I look for patterns across customers rather than single asks, give Research bets a time box and decision date, and size Sales asks by deal value and how many other customers share the need. I publish a Now/Next/Later view with reasons, and say no in writing with what would change my mind."],
+["What metrics would you use to judge whether Cortex is succeeding?","Customer outcome: improvement on critical eval criteria and drop in production incidents or human interventions for covered agents. Adoption: time to first eval report, agents and workflows covered, eval runs per week, share triggered automatically. Business: pilot-to-paid conversion, net revenue retention, gross margin. Quality of the service itself: expert agreement rates and turnaround time."],
+["Explain an agent architecture to me as if I'm a buyer.","It's a capable model that works in steps. It reads the request, decides what to do, uses tools like your CRM or document store, checks results and continues until it's done or needs a person. It follows written instructions and policies, and it can be limited to the actions and data the user is allowed. Each step can go wrong, so we test the steps as well as the final result."],
+["A customer says, 'Our agent is at 80% and we can't get it higher.' What do you do?","Ask what the 20% looks like. I'd pull a sample of failed traces and have experts label why each failed. Usually a few failure modes cause most of it: missing context, a policy the prompt doesn't capture, bad retrieval, wrong tool use. Then pick the cheapest fix per mode and measure. If the fix needs domain knowledge the model lacks, targeted expert data for those modes is the lever. Also check the 80% itself: is the eval measuring the right thing with enough cases?"],
+["How do you build a golden dataset that doesn't go stale?","Seed it from real production traces and expert-written cases, cover edge and adversarial cases, version it, and keep a hidden holdout. Add every production failure as a new case each week, retire cases that no longer reflect the business, and review the rubric when policies change. Track coverage by workflow and failure mode so gaps are visible."],
+["Tell me about a 0-to-1 product you built.","Use your collections launch. Structure: the problem and who had it, how you validated it (customers, design partners, data), the smallest first version and what you cut, one hard decision and why, the result with a number you can defend, and what you'd do differently. Keep it to 90 seconds, then let them dig in."],
+["How would you work with Research on a new evaluation method?","Agree on the customer problem it should solve and a success test before building. Give it a time box, run it on one or two design partners' data, compare with the current method on agreement with experts, cost and speed, then decide to productize, iterate or drop. I'd own turning a working method into a usable feature with defaults and docs."],
+["How would you price Cortex?","I'd want to know cost structure first. A sensible path: pilots priced to cover expert time with clear success criteria; then a platform fee plus usage (eval runs, expert reviews) per agent or workflow, so price grows with value; premium tiers for regulated industries and in-customer-cloud deployment. I'd watch gross margin and expansion to tell whether the pricing rewards productization."],
+["What's the biggest risk to a company like micro1 in evals?","Two candidates. First, LLM judges and synthetic data get good enough that customers need fewer experts, so the value has to move to the platform, the taxonomies and the continuous loop. Second, observability tools and model providers add evals natively, so differentiation has to come from expert depth in high-stakes domains and integration into the release process. I'd say which I think is bigger and how the roadmap answers it."],
+["Why this role, and why you?","Be specific: you've built 0-to-1 enterprise products in a regulated domain (credit and collections) where correctness and policy compliance matter, which is the core Cortex problem. Say what draws you to evals in particular, and point to the small eval project you built to get hands-on. End with what you'd want to learn in the first 90 days."],
+["What would your first 90 days look like?","Days 1 to 30: meet customers and the expert operations team, sit in on engagements, read failure reports, learn the stack. Days 31 to 60: pick one painful, repeated manual step and ship a fix with Engineering; set baseline metrics. Days 61 to 90: publish the roadmap tied to one outcome, align Sales on a pilot playbook, and agree success metrics with leadership."]
+];
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let store={};
+const KEY='cortex-prep-v1';
+try{store=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){store={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+const mods=['cortex','pm','agents','evals','gtm','case','interview','story','plan'];
+function paint(){
+const n=mods.filter(m=>store['done-'+m]).length;
+$('#meter').style.width=(n/mods.length*100)+'%';
+$('#progress-text').textContent=n+' of '+mods.length+' modules marked done. Progress is saved in this browser only.';
+$$('[data-done]').forEach(b=>{const on=!!store['done-'+b.dataset.done];b.classList.toggle('on',on);b.textContent=on?'Done ✓':(b.dataset.done==='plan'?'Mark plan done':'Mark module done')});
+$$('nav a[data-m]').forEach(a=>a.classList.toggle('done',!!store['done-'+a.dataset.m]));
+}
+$$('[data-done]').forEach(b=>b.addEventListener('click',()=>{const k='done-'+b.dataset.done;store[k]=!store[k];save();paint()}));
+$('#reset').addEventListener('click',()=>{store={};save();paint();$$('.quiz').forEach(renderQuiz)});
+function renderQuiz(el){
+const id=el.dataset.quiz,qs=quizzes[id];
+el.innerHTML='<h3 style="margin-top:0">Check yourself</h3><p class="score" id="score-'+id+'">0 of '+qs.length+' answered</p>'+qs.map((q,i)=>'<div class="q" data-i="'+i+'"><p>'+(i+1)+'. '+esc(q[0])+'</p>'+q[1].map((o,j)=>'<button type="button" data-j="'+j+'">'+esc(o)+'</button>').join('')+'<p class="ex">'+esc(q[3])+'</p></div>').join('')+'<button class="btn ghost" type="button" data-retry>Try again</button>';
+const ans={};
+const upd=()=>{const k=Object.keys(ans).length,r=Object.values(ans).filter(Boolean).length;el.querySelector('.score').textContent=k===qs.length?('Score: '+r+' of '+qs.length):(k+' of '+qs.length+' answered')};
+el.querySelectorAll('.q').forEach(qd=>{const i=+qd.dataset.i;qd.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{if(qd.classList.contains('answered'))return;const j=+b.dataset.j,ok=j===qs[i][2];qd.classList.add('answered');b.classList.add(ok?'right':'wrong');if(!ok)qd.querySelector('[data-j="'+qs[i][2]+'"]').classList.add('right');ans[i]=ok;upd()}))});
+el.querySelector('[data-retry]').addEventListener('click',()=>renderQuiz(el));
+}
+$$('.quiz').forEach(renderQuiz);
+$('#qa').innerHTML=qa.map(q=>'<details><summary>'+esc(q[0])+'</summary><div><p>'+esc(q[1])+'</p></div></details>').join('');
+paint();
+}
+</script>
+</body>
+</html>
